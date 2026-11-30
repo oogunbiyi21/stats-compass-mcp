@@ -249,10 +249,10 @@ works and its limits: how-the-calculator-works.html.
                     </div>
                 </dialog>
 
-                <!-- The one email ask: a reminder while the result isn't complete, otherwise early access
-                     (page.js, ask()). It posts to Buttondown in a new tab, as Buttondown asks; Buttondown
-                     sends the confirmation email (double opt-in). -->
-                <div id="ask" class="no-print tw-rounded-2xl tw-border tw-border-gray-200 tw-bg-gray-50 tw-p-5">
+                <!-- The reminder, while the result isn't complete: the sale may still be running, or the
+                     3 weeks after aren't in the report (page.js, ask()). It posts to Buttondown in a new tab,
+                     as Buttondown asks; Buttondown sends the confirmation email (double opt-in). -->
+                <div id="ask" hidden class="no-print tw-rounded-2xl tw-border tw-border-gray-200 tw-bg-gray-50 tw-p-5">
                     <div data-ask="running" hidden>
                         <p class="tw-font-semibold">Your sale may still be running.</p>
                         <p class="tw-mt-1 tw-text-gray-700">Check it again a week after it ends.</p>
@@ -261,36 +261,28 @@ works and its limits: how-the-calculator-works.html.
                         <p class="tw-font-semibold">Check again on <span data-label></span>.</p>
                         <p class="tw-mt-1 tw-text-gray-700">Sales often dip in the 3 weeks after a sale. Your report doesn't cover them yet.</p>
                     </div>
-                    <div data-ask="early" hidden>
-                        <p class="tw-font-semibold">Get this for every sale, automatically.</p>
-                        <p class="tw-mt-1 tw-text-gray-700">Join the early-access list for <a href="/#commerce" class="tw-text-blue-600 hover:tw-underline">the Stats Compass Shopify app</a>.</p>
-                    </div>
                     <form id="ask-form" class="tw-mt-3 tw-space-y-2" action="https://buttondown.com/api/emails/embed-subscribe/stats-compass" method="post" target="_blank">
                         <input type="hidden" name="embed" value="1" />
-                        <input id="ask-kind" type="hidden" name="tag" value="early-access" />
-                        <input id="ask-tag" type="hidden" name="tag" value="checker" />
+                        <input id="ask-kind" type="hidden" name="tag" value="" />
+                        <input id="ask-tag" type="hidden" name="tag" value="" />
                         <div class="tw-flex tw-flex-col tw-gap-2 sm:tw-flex-row">
                             <input name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-label="Your email"
                                 class="tw-w-full tw-min-w-0 tw-rounded tw-border tw-border-gray-300 tw-p-2 sm:tw-max-w-xs" />
-                            <button id="ask-button" type="submit" class="tw-self-start tw-rounded-lg tw-bg-black tw-px-4 tw-py-2 tw-font-semibold tw-text-white">Join the list</button>
+                            <button id="ask-button" type="submit" class="tw-self-start tw-rounded-lg tw-bg-black tw-px-4 tw-py-2 tw-font-semibold tw-text-white">Remind me</button>
                         </div>
-                        <p id="ask-once" hidden class="tw-text-sm tw-text-gray-600">One email on that date. You'll upload your file again then.</p>
-                        <div id="ask-also" hidden>
-                            <label class="tw-flex tw-items-start tw-gap-2 tw-text-sm tw-text-gray-700">
-                                <input id="ask-also-box" type="checkbox" name="tag" value="early-access" disabled class="tw-mt-1" />
-                                <span>Also email me about early access to the Stats Compass Shopify app (a few emails, unsubscribe any time).</span>
-                            </label>
-                        </div>
-                        <div id="ask-consent">
-                            <label class="tw-flex tw-items-start tw-gap-2 tw-text-sm tw-text-gray-700">
-                                <input id="ask-consent-box" type="checkbox" required class="tw-mt-1" />
-                                <span>Email me about early access to Stats Compass. I can unsubscribe at any time.</span>
-                            </label>
-                        </div>
+                        <p class="tw-text-sm tw-text-gray-600">One email on that date. You'll upload your file again then.</p>
                         <p class="tw-text-xs tw-text-gray-500">Sent by Stats Compass using Buttondown. You'll get a confirmation email first.
                             <a href="/privacy" class="tw-underline">Privacy notice</a></p>
                     </form>
                     <p id="ask-done" hidden class="tw-mt-3 tw-font-semibold tw-text-green-700" role="status"></p>
+                </div>
+                <!-- The app, after every result. A new tab, so the result stays here. -->
+                <div class="no-print tw-rounded-2xl tw-border tw-border-gray-200 tw-p-5">
+                    <p class="tw-font-semibold">Get this for every sale, automatically.</p>
+                    <p class="tw-mt-1 tw-text-gray-700">The Stats Compass app checks every promotion and every week from your store's own orders.</p>
+                    <a id="install" href="https://apps.shopify.com/stats-compass" target="_blank" rel="noopener"
+                        class="tw-mt-3 tw-inline-block tw-rounded-lg tw-bg-black tw-px-4 tw-py-2 tw-font-semibold tw-text-white">Install Stats Compass on Shopify</a>
+                    <p class="tw-mt-2 tw-text-sm tw-text-gray-500">Free during early access.</p>
                 </div>
             </section>
         </div>

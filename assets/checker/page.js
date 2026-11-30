@@ -13,7 +13,7 @@ let ready = false;
 // fixed list: scripts/make_checker_steps.py makes their pages, and tests/test_sale_checker.py
 // checks each is plain words.
 const STEPS = new Set([
-  "sample", "file", "check", "pdf", "email",
+  "sample", "file", "check", "pdf", "email", "install",
   "file-error-not-daily", "file-error-not-report", "file-error-bad-days", "file-error-no-days", "file-error-other",
   "result-made", "result-lost", "result-unclear", "result-insufficient",
 ]);
@@ -395,28 +395,20 @@ async function send() {
 // The ad spend is in the store's currency.
 $("currency").addEventListener("change", () => { $("ads-symbol").textContent = $("currency").value; });
 
-// The one email ask, after the result. While the result isn't complete (the sale may still be
-// running, or the 3 weeks after aren't in the report), a reminder to check again, with early
-// access as a separate, unticked box; otherwise, early access. The form posts the email and
-// that case's Buttondown tags in a new tab (the browser checks the email, and any required box,
-// first); controls for the other cases are disabled, so they send nothing.
-let remindOn = "";  // the reminder's date, "22 December", or "" for early access
+// The reminder, after the result, while it isn't complete (the sale may still be running, or the
+// 3 weeks after aren't in the report). The form posts the email and that case's Buttondown tags in
+// a new tab (the browser checks the email first). With nothing to remind about, there's no form:
+// the install link below the result is the only ask.
+let remindOn = "";  // the reminder's date, "22 December"
 function ask(remind) {
-  const kind = remind ? remind.kind : "early";
-  for (const text of document.querySelectorAll("[data-ask]")) text.hidden = text.dataset.ask !== kind;
-  for (const label of document.querySelectorAll("[data-label]")) label.textContent = remind ? remind.label : "";
-  const tags = remind ? remind.tags : ["early-access", "checker"];
-  $("ask-kind").value = tags[0];
-  $("ask-tag").value = tags[1];
-  $("ask-button").textContent = remind ? `Remind me on ${remind.label}` : "Join the list";
-  $("ask-once").hidden = !remind;
-  $("ask-also").hidden = !remind;
-  $("ask-also-box").disabled = !remind;
-  $("ask-also-box").checked = false;  // consent is asked afresh for each result
-  $("ask-consent-box").checked = false;
-  $("ask-consent").hidden = Boolean(remind);
-  $("ask-consent-box").disabled = Boolean(remind);
-  remindOn = remind ? remind.label : "";
+  $("ask").hidden = !remind;
+  if (!remind) return;
+  for (const text of document.querySelectorAll("[data-ask]")) text.hidden = text.dataset.ask !== remind.kind;
+  for (const label of document.querySelectorAll("[data-label]")) label.textContent = remind.label;
+  $("ask-kind").value = remind.tags[0];
+  $("ask-tag").value = remind.tags[1];
+  $("ask-button").textContent = `Remind me on ${remind.label}`;
+  remindOn = remind.label;
   $("ask-form").hidden = false;
   $("ask-done").hidden = true;
 }
@@ -425,12 +417,13 @@ $("ask-form").addEventListener("submit", () => {
   const on = remindOn;
   setTimeout(() => {
     $("ask-form").hidden = true;
-    $("ask-done").textContent = on
-      ? `Check your inbox to confirm, and we'll email you on ${on}.`
-      : "Check your inbox to confirm. Buttondown, which keeps our list, opened in a new tab: if it asks for anything more, finish there.";
+    $("ask-done").textContent = `Check your inbox to confirm, and we'll email you on ${on}.`;
     $("ask-done").hidden = false;
   });
 });
+
+// The app's install link opens the App Store in a new tab, so this page stays to count the click.
+$("install").addEventListener("click", () => step("install"));
 
 // "Save as PDF": the browser's print window, with only the result (see the page's print styles).
 $("pdf-open").addEventListener("click", () => $("pdf-dialog").showModal());
