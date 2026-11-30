@@ -3410,14 +3410,14 @@ full = ["httpx (>=0.27.0,<0.29.0)", "itsdangerous", "jinja2", "python-multipart 
 
 [[package]]
 name = "stats-compass-core"
-version = "0.1.43"
+version = "0.1.46"
 description = "A clean toolkit of deterministic pandas-based data tools"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "stats_compass_core-0.1.43-py3-none-any.whl", hash = "sha256:291e04111ffbd061e561c88c733132b0dfe519c9f006f362a79b49b18f5c6323"},
-    {file = "stats_compass_core-0.1.43.tar.gz", hash = "sha256:6c4f2f903d69ebae8685d0e312b8dbbbf59176006cf931dc446fad4746666241"},
+    {file = "stats_compass_core-0.1.46-py3-none-any.whl", hash = "sha256:f3ffe7e009323c3a25fc19ccba1634bb1ad78b3208e885b2fa8e38bbb910ac2d"},
+    {file = "stats_compass_core-0.1.46.tar.gz", hash = "sha256:e080bae00a229e172992147f0ad4ea58279f75eba4b5abca715b2b088b82ea94"},
 ]
 
 [package.dependencies]
