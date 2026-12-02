@@ -29,7 +29,7 @@ function step(name) {
   document.body.append(frame);
 }
 
-// About 32 MB the first time, fetched quietly while the visitor exports their report. With
+// About 16 MB the first time, fetched quietly while the visitor exports their report. With
 // Save-Data on, it waits until a file or the sample is chosen.
 function startChecker() {
   if (worker) return;

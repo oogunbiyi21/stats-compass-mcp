@@ -8,13 +8,14 @@
 
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
 const WHEELS = [
-  // core 0.1.46 needs joblib >=1.5.2; Pyodide 0.29.5 bundles 1.4.2.
+  // core 0.1.47 needs joblib >=1.5.2; Pyodide 0.29.5 bundles 1.4.2.
   "/assets/wheels/joblib-1.6.0-py3-none-any.whl",
-  "/assets/wheels/stats_compass_core-0.1.46-py3-none-any.whl",
+  "/assets/wheels/stats_compass_core-0.1.47-py3-none-any.whl",
 ];
-const PACKAGES = ["numpy", "pandas", "scipy", "pydantic", "micropip"];
+// No scipy: core 0.1.47 measures a promotion without it, which halves the download.
+const PACKAGES = ["numpy", "pandas", "pydantic", "micropip"];
 // Approximate download sizes in MB, for the progress line (measured 1 Nov 2026).
-const SIZES = { python: 5.4, numpy: 2.8, pandas: 5.0, scipy: 16.3, pydantic: 1.9, micropip: 0.1, core: 0.8 };
+const SIZES = { python: 5.4, numpy: 2.8, pandas: 5.0, pydantic: 1.9, micropip: 0.1, core: 0.8 };
 const TOTAL = Object.values(SIZES).reduce((a, b) => a + b, 0);
 
 importScripts(PYODIDE + "pyodide.js");
