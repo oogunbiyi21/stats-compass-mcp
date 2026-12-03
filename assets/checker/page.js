@@ -442,7 +442,7 @@ const BADGE = {
   "real change": "tw-bg-blue-100 tw-text-blue-900",
   expected: "tw-bg-gray-100 tw-text-gray-800",
   noise: "tw-bg-gray-100 tw-text-gray-800",
-  insufficient: "tw-bg-amber-100 tw-text-amber-900",
+  insufficient: "tw-bg-gray-100 tw-text-gray-800",
 };
 
 function show(r) {
