@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help | Stats Compass</title>
+    <meta name="description"
+        content="Short answers about Stats Compass Commerce: how promotions are measured, what the verdicts mean, and the weekly report." />
+    <link rel="canonical" href="https://statscompass.io/help" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Stats Compass help" />
+    <meta property="og:description" content="Short answers about Stats Compass Commerce." />
+    <meta property="og:url" content="https://statscompass.io/help" />
+    <meta property="og:image" content="https://statscompass.io/assets/commerce/promotions-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="shortcut icon" href="/assets/logo/logo1.png" type="image/x-icon" />
+    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/css/tailwind.css" />
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5acfd6a4cd23427cbea5c6c689599dfc"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<!--
+Help for Stats Compass Commerce (/help): short answers the app links to, one
+anchor per question (the app's "More about this" links, and the margin label).
+Keep every id: the app links to them by name.
+-->
+<body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-[#ffffff]">
+    <header
+        class="tw-absolute tw-top-0 tw-z-20 tw-flex tw-h-[60px] tw-w-full tw-items-center tw-bg-white tw-px-[10%] tw-text-black max-lg:tw-px-4 lg:tw-justify-around">
+        <a class="tw-flex tw-shrink-0 tw-items-center tw-gap-2" href="/">
+            <img src="/assets/logo/mark.svg" alt="" width="44" height="44" class="tw-h-11 tw-w-11" />
+            <span class="tw-text-lg tw-font-semibold tw-tracking-tight">Stats Compass</span>
+        </a>
+        <div class="tw-ml-auto tw-flex tw-gap-5 tw-text-base lg:tw-mx-auto">
+            <a class="header-links" href="/"> Home </a>
+            <a class="header-links" href="/#commerce"> Commerce </a>
+            <a class="header-links max-sm:tw-hidden" href="/blog/"> Blog </a>
+        </div>
+    </header>
+    <main class="tw-mt-[100px] tw-px-[10%] tw-pb-20 max-lg:tw-px-4">
+        <div class="tw-mx-auto tw-max-w-3xl tw-leading-relaxed tw-text-gray-700">
+            <h1 class="tw-mb-3 tw-text-4xl tw-font-semibold tw-leading-tight tw-text-black">Help</h1>
+            <p class="tw-text-lg">Short answers about Stats Compass Commerce.</p>
+            <h2 class="tw-mt-10 tw-text-xl tw-font-semibold tw-text-black">Promotions</h2>
+            <h3 id="what-counts" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">What counts as a promotion?</h3>
+            <p class="tw-mt-2">A discount code or an automatic discount used on enough orders to measure, or a sale you added. A code in use all the time, such as a welcome code, isn't a promotion, because there's no "before" to compare it with.</p>
+            <h3 id="expected" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">How do you know what would have happened without it?</h3>
+            <p class="tw-mt-2">We look at your store's history before the promotion: its trend and its weekly and yearly rhythm. From that we estimate what the promotion's days would have brought without it. On the chart, that's the grey line. It's dotted while the promotion ran, because those days are an estimate.</p>
+            <h3 id="break-even" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">What does "Needed 1.2× normal sales · Got 1.9×" mean?</h3>
+            <p class="tw-mt-2">A discount earns less on each sale. "Needed" is how many times your normal sales the promotion had to bring just to earn your usual margin. "Got" is what it brought. If "Got" is bigger, it made up for the discount.</p>
+            <h3 id="discount" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Is "above X% it would have lost money" a recommendation?</h3>
+            <p class="tw-mt-2">No, it's a ceiling, and it holds only at the extra sales this promotion brought. A smaller discount would usually have brought fewer extra sales, so the safe discount for next time is likely lower.</p>
+            <h3 id="contribution-margin" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">What is contribution margin?</h3>
+            <p class="tw-mt-2">What's left from sales after product costs and payment fees. We use it instead of "profit" because it doesn't include your other costs, such as rent or wages.</p>
+            <h3 id="costs" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Where do product costs come from?</h3>
+            <p class="tw-mt-2">From the cost on each product in Shopify. For an order placed after you installed, we use the cost on file when it came in. For an order from before, we use the cost on file when we imported your history. If a product has no cost, we estimate one from the default margin in Settings, and the figure says how much was estimated.</p>
+            <h3 id="limits" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">What can't this rule out?</h3>
+            <ul class="tw-mt-2 tw-list-disc tw-space-y-1 tw-pl-5">
+                <li>The promotion wasn't assigned at random. Promotions are often timed for busy weeks. We adjust for the season, but that doesn't remove this completely.</li>
+                <li>Customers who bought early because of the promotion can show up as a dip afterwards. These figures don't measure that.</li>
+                <li>Another promotion running on the same days is counted in both.</li>
+            </ul>
+            <h3 id="figures-move" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Why did a promotion's figures change?</h3>
+            <p class="tw-mt-2">Each week we work it out again with your latest sales, so the estimate can move a little as more weeks come in.</p>
+            <h3 id="verdicts" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">What do "Expected", "Real change", "Noise" and "Not enough data" mean?</h3>
+            <ul class="tw-mt-2 tw-list-disc tw-space-y-1 tw-pl-5">
+                <li><strong>Expected:</strong> inside the range we'd predict for this time of year.</li>
+                <li><strong>Noise:</strong> outside that range, but within the normal movement from one week to the next.</li>
+                <li><strong>Real change:</strong> outside both, and large enough to be unlikely by chance.</li>
+                <li><strong>Not enough data:</strong> less history than this number needs.</li>
+            </ul>
+            <h2 class="tw-mt-10 tw-text-xl tw-font-semibold tw-text-black">Sales you added</h2>
+            <h3 id="add-a-sale" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Why add a sale?</h3>
+            <p class="tw-mt-2">We find discount codes and automatic discounts on our own. A sale without either, such as lowering prices for a weekend, leaves no mark on the orders. Add its dates and we measure it the same way.</p>
+            <h3 id="some-products" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">My sale was on some products. Why is it measured on the whole store?</h3>
+            <p class="tw-mt-2">We measure what the sale did to your whole store's sales. That includes customers who came for the sale and bought something else, and any sales it took from other products.</p>
+            <h3 id="overlap" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Two promotions ran at the same time. What then?</h3>
+            <p class="tw-mt-2">Each result includes the other's effect, because we can't separate days they shared. The "How this was calculated" page names the other promotion.</p>
+            <h3 id="when" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">When will my sale's results appear?</h3>
+            <p class="tw-mt-2">The app shows the date next to the sale. A sale that ended before this week is measured within minutes of saving.</p>
+            <h2 class="tw-mt-10 tw-text-xl tw-font-semibold tw-text-black">Your figures</h2>
+            <h3 id="expected-range" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">What's the "expected range"?</h3>
+            <p class="tw-mt-2">The range a normal week falls in at this time of year, from your own history. Inside it is "Expected". Outside it, but within the normal movement from one week to the next, is "Noise". Beyond both is a "Real change".</p>
+            <h3 id="repeat-rate" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">What's the 90-day repeat rate?</h3>
+            <p class="tw-mt-2">Of the customers whose first order was in a given month, the share who ordered again within 90 days. We compare it with the customers who came before them.</p>
+            <h3 id="test-orders" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Are Shopify test orders counted?</h3>
+            <p class="tw-mt-2">No. They show in the orders list but are left out of every figure. On a development store, where every order is a test, they're counted.</p>
+            <h3 id="orders-dont-add-up" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Why do some orders "not add up"?</h3>
+            <p class="tw-mt-2">Sometimes Shopify's total for an order differs from the sum of its lines. Revenue uses Shopify's total. Margin uses the lines, so it can be out by up to the difference. We log each one to look into.</p>
+            <h3 id="reproducible" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Will a number in a report change after I've seen it?</h3>
+            <p class="tw-mt-2">A sent report never changes: it comes from a fixed snapshot of your orders. A promotion's estimate can move in later weeks as more sales come in (see <a href="#figures-move" class="tw-text-blue-600 hover:tw-underline">why a promotion's figures change</a>).</p>
+            <h2 class="tw-mt-10 tw-text-xl tw-font-semibold tw-text-black">Weekly report and settings</h2>
+            <h3 id="weekly-report" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Who gets the weekly report?</h3>
+            <p class="tw-mt-2">The addresses in Settings, under Weekly report. A new store starts with its email from Shopify. You can change or add addresses there.</p>
+            <h3 id="subscriptions" class="tw-mt-6 tw-scroll-mt-4 tw-text-lg tw-font-semibold tw-text-black">Can a subscription rule apply to past orders?</h3>
+            <p class="tw-mt-2">A rule applies to orders from now on. If you want past orders looked at again, reply to any report and we'll do it.</p>
+            <p class="tw-mt-10">
+                Something not covered here? Email
+                <a href="mailto:tunji@statscompass.io" class="tw-text-blue-600 hover:tw-underline">tunji@statscompass.io</a>.
+            </p>
+        </div>
+    </main>
+    <footer
+        class="tw-mt-auto tw-flex tw-w-full tw-place-content-around tw-gap-3 tw-p-[5%] tw-px-[10%] tw-text-black max-md:tw-flex-col">
+        <div class="tw-flex tw-h-full tw-w-[250px] tw-flex-col tw-place-items-center tw-gap-6 max-md:tw-w-full">
+            <img src="/assets/logo/mark.svg" alt="" width="72" height="72" class="tw-h-[72px] tw-w-[72px]" />
+            <div>
+                Stats Compass
+                <br />
+                Know what's real.
+                <br />
+                Act on what matters.
+            </div>
+        </div>
+        <div class="tw-flex tw-h-full tw-w-[250px] tw-flex-col tw-gap-4">
+            <h2 class="tw-text-sm tw-font-semibold tw-uppercase tw-tracking-wider tw-text-gray-500">Commerce</h2>
+            <div class="tw-flex tw-flex-col tw-gap-3 max-md:tw-text-sm">
+                <a href="/#commerce" class="footer-link">Stats Compass Commerce</a>
+                <a href="/did-my-sale-make-money" class="footer-link">Did my sale make money?</a>
+                <a href="/blog/" class="footer-link">Blog</a>
+                <a href="/privacy" class="footer-link">Privacy policy</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
